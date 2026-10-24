@@ -88,6 +88,7 @@ a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 .tile.text .kicker { position: absolute; top: 12px; left: 14px; font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.8; }
 .tile.wide { grid-column: 1 / -1; aspect-ratio: 16 / 9; }
 .tile.wide .cap strong { font-size: 17px; }
+.tile.wide.poster-right .cap { right: 37%; }
 
 .foot { text-align: center; color: var(--muted); font-size: 12px; display: flex; flex-direction: column; gap: 6px; }
 .foot a { text-decoration: none; font-weight: 600; color: var(--fg); }
@@ -120,8 +121,13 @@ a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
     </div>
   </section>
 
-  <div class="section-label"><h2>From my latest post</h2><span>Read the story</span></div>
+  <div class="section-label"><h2>From my latest posts</h2><span>Tap to open</span></div>
   <div class="grid">
+    <a class="tile wide poster-right" href="https://wehaverights.us">
+      <img src="/links/img/we-have-rights-poster.jpg" alt="We Have Rights poster: animated neighbors at a doorway, with the title in seven languages">
+      <span class="tag">Know your rights</span>
+      <span class="cap"><strong>We Have Rights</strong><small>Five short films on what to do when ICE shows up. Seven languages. Send them to anyone who needs them.</small></span>
+    </a>
     <a class="tile wide" href="https://gothamist.com/news/the-nypd-arrested-a-mom-and-took-her-kids-christmas-gifts-she-never-got-them-back">
       <img src="/links/img/nypd-christmas-gifts.jpg" alt="Gothamist post: NYPD officers going through bags of a mother's belongings on a sidewalk next to a patrol car">
       <span class="tag">Gothamist</span>
