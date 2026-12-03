@@ -89,6 +89,12 @@ a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 .tile.wide { grid-column: 1 / -1; aspect-ratio: 16 / 9; }
 .tile.wide .cap strong { font-size: 17px; }
 .tile.wide.poster-right .cap { right: 37%; }
+.tile.post { aspect-ratio: auto; background: none; border-radius: 0; overflow: visible; color: var(--fg); display: flex; flex-direction: column; gap: 8px; }
+.tile.post img { position: static; aspect-ratio: 4 / 5; height: auto; border-radius: 14px; }
+.tile.post:hover img { transform: none; opacity: 0.92; }
+.tile.post .cap { position: static; padding: 0 2px; background: none; }
+.tile.post .cap strong { font-size: 14px; }
+.tile.post .cap small { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); opacity: 1; }
 
 .foot { text-align: center; color: var(--muted); font-size: 12px; display: flex; flex-direction: column; gap: 6px; }
 .foot a { text-decoration: none; font-weight: 600; color: var(--fg); }
@@ -112,49 +118,98 @@ a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
   </header>
 
   <section class="vote" aria-labelledby="vote-h">
-    <div class="eyebrow">Voting open through October 29</div>
-    <h2 id="vote-h">Four of our projects are 2026 Anthem Awards finalists. One tap helps them win.</h2>
-    <p>Two ballots, one vote on each. Pick a project, tap Celebrate, then click the confirmation email Anthem sends you. That last step is what makes it count.</p>
-    <div class="btns">
-      <a class="btn" href="https://celebrate.anthemawards.com/PublicVoting#/2026/human-civil-rights/campaign/non-profit"><span>Campaign ballot</span><span>Let Her Go Home · Defend Mississippi</span></a>
-      <a class="btn" href="https://celebrate.anthemawards.com/PublicVoting#/2026/human-civil-rights/content-media/non-profit"><span>Content &amp; Media ballot</span><span>Power of Free · Starved for Care</span></a>
-    </div>
+    <div class="eyebrow">2026 Anthem Awards</div>
+    <h2 id="vote-h">Four for four. Every project Zealous entered won Gold in Human &amp; Civil Rights.</h2>
+    <p>2,500 entries from 43 countries. The four winners are further down this page.</p>
   </section>
 
   <div class="section-label"><h2>From my latest posts</h2><span>Tap to open</span></div>
   <div class="grid">
+    <a class="tile wide" href="https://justsafe.org/invisible-victims">
+      <img src="/links/img/invisible-victims.jpg" alt="84% in large type next to a grid of 100 squares with 84 filled in">
+      <span class="tag">New report</span>
+      <span class="cap"><strong>Invisible Victims</strong><small>New national data from Just Safe: 84% of people we lock up were victims of violence first. Read the report.</small></span>
+    </a>
     <a class="tile wide poster-right" href="https://wehaverights.us">
       <img src="/links/img/we-have-rights-poster.jpg" alt="We Have Rights poster: animated neighbors at a doorway, with the title in seven languages">
       <span class="tag">Know your rights</span>
       <span class="cap"><strong>We Have Rights</strong><small>Five short films on what to do when ICE shows up. Seven languages. Send them to anyone who needs them.</small></span>
     </a>
+    <a class="tile post" href="https://www.archives.gov/education/lessons/rosa-parks">
+      <img src="/links/img/post-rosa-parks.jpg" alt="Carousel cover: Rosa Parks booking photo, 71 years ago today police arrested Rosa Parks" loading="lazy">
+      <span class="cap"><small>National Archives</small><strong>An Act of Courage: The Arrest Records of Rosa Parks</strong></span>
+    </a>
+    <a class="tile post" href="https://reason.com/2026/11/24/he-served-22-years-of-a-60-year-sentence-and-rebuilt-his-life-now-the-supreme-court-says-he-must-go-back/">
+      <img src="/links/img/post-richard-daniel.jpg" alt="Carousel cover: Richard Daniel with his mother and brother after his release" loading="lazy">
+      <span class="cap"><small>Reason</small><strong>Richard Daniel rebuilt his life after 22 years in prison. Now he could be sent back.</strong></span>
+    </a>
+    <a class="tile post" href="https://www.washingtonpost.com/opinions/2022/06/01/arizona-death-row-supreme-court-shinn-innocence/">
+      <img src="/links/img/post-innocence-execution.jpg" alt="Let me explain carousel cover: the Supreme Court has ruled it constitutional to execute actually innocent people" loading="lazy">
+      <span class="cap"><small>Washington Post</small><strong>Radley Balko on the Supreme Court and innocence</strong></span>
+    </a>
+    <a class="tile post" href="https://www.upi.com/Top_News/US/2026/11/21/ice-gao-report-empty-beds/3871795304249">
+      <img src="/links/img/post-ice-empty-beds.jpg" alt="Carousel cover: ICE spent $13 million a month for empty beds, $156 million a year" loading="lazy">
+      <span class="cap"><small>UPI</small><strong>ICE spent $13M a month on empty detention beds, watchdog report finds</strong></span>
+    </a>
+    <a class="tile post" href="https://www.vera.org/news/yes-we-can-close-rikers-island-for-good">
+      <img src="/links/img/post-rikers.jpg" alt="Carousel cover: The New York Times just ran the case for rebuilding Rikers" loading="lazy">
+      <span class="cap"><small>Vera</small><strong>Yes, We Can Close Rikers Island for Good</strong></span>
+    </a>
+    <a class="tile post" href="https://missionlocal.org/2026/11/bay-area-immigration-judge-excessive-force-michael-rapiejko/">
+      <img src="/links/img/post-immigration-judge.jpg" alt="Carousel cover: photo of a Concord immigration judge who is a former police officer" loading="lazy">
+      <span class="cap"><small>Mission Local</small><strong>New Bay Area immigration judge is ex-cop with record of alleged excessive force</strong></span>
+    </a>
+    <a class="tile post" href="https://www.epi.org/publication/nearly-1-billion-in-stolen-wages-was-recovered-for-workers-in-2025/">
+      <img src="/links/img/post-wage-theft.jpg" alt="Post: $52.5 billion taken from low-wage workers by their employers" loading="lazy">
+      <span class="cap"><small>Economic Policy Institute</small><strong>Nearly $1 billion in stolen wages was recovered for workers in 2025</strong></span>
+    </a>
+    <a class="tile post" href="https://legalaidnyc.org/news/mamdani-subway-fare-evasion/">
+      <img src="/links/img/post-fare-evasion.jpg" alt="Carousel cover: As a public defender, I watched New York arrest people who couldn&#39;t get where they needed to go" loading="lazy">
+      <span class="cap"><small>The Legal Aid Society</small><strong>Mamdani Continues Crackdown on Subway Fare Evasion</strong></span>
+    </a>
+    <a class="tile post" href="https://www.phillytrib.com/news/local_news/acting-city-solicitor-philadelphia-faces-potential-300-million-bill-for-wrongful-convictions/article_bdc6f9ad-1105-4efa-93e2-a87045cd5be7.html">
+      <img src="/links/img/post-philly-300-million.jpg" alt="Post: headline about Philadelphia facing a $300 million bill for wrongful convictions" loading="lazy">
+      <span class="cap"><small>Philadelphia Tribune</small><strong>Philadelphia faces potential $300 million bill for wrongful convictions</strong></span>
+    </a>
+    <a class="tile post" href="https://protectethicalprosecutors.org/">
+      <img src="/links/img/post-absolute-immunity.jpg" alt="Carousel cover: aerial photos from a flight, a short series on prosecutorial misconduct and absolute immunity" loading="lazy">
+      <span class="cap"><small>Join the campaign</small><strong>Protect Ethical Prosecutors: the fight to end absolute immunity</strong></span>
+    </a>
+    <a class="tile post" href="https://gaspingforjustice.org">
+      <img src="/links/img/post-fiona-apple.jpg" alt="Carousel cover: Fiona Apple with her dog, posted on her birthday" loading="lazy">
+      <span class="cap"><small>From my Fiona Apple post</small><strong>Gasping for Justice</strong></span>
+    </a>
+    <a class="tile post" href="https://nomorealabama.com">
+      <img src="/links/img/post-webby.jpg" alt="Scott holding a Webby Award" loading="lazy">
+      <span class="cap"><small>The Alabama Solution</small><strong>No More Alabama: the campaign for accountability, truth, and justice</strong></span>
+    </a>
     <a class="tile wide" href="https://gothamist.com/news/the-nypd-arrested-a-mom-and-took-her-kids-christmas-gifts-she-never-got-them-back">
-      <img src="/links/img/nypd-christmas-gifts.jpg" alt="Gothamist post: NYPD officers going through bags of a mother's belongings on a sidewalk next to a patrol car">
+      <img src="/links/img/nypd-christmas-gifts.jpg" alt="Gothamist post: NYPD officers going through bags of a mother's belongings on a sidewalk next to a patrol car" loading="lazy">
       <span class="tag">Gothamist</span>
       <span class="cap"><strong>The NYPD arrested a mom and took her kids' Christmas gifts. She never got them back.</strong><small>Remember this the next time the news runs a fluff piece on cops handing out gifts.</small></span>
     </a>
   </div>
 
-  <div class="section-label"><h2>The finalists</h2><span>Tap a post to see the work</span></div>
+  <div class="section-label"><h2>Anthem Gold winners</h2><span>Tap a post to see the work</span></div>
   <div class="grid">
     <a class="tile" href="https://lethergohome.org">
       <img src="/links/img/lethergohome.jpg" alt="Collage of photos and home video stills from women who were jailed before trial">
-      <span class="tag">Finalist</span>
+      <span class="tag">Gold</span>
       <span class="cap"><strong>Let Her Go Home</strong><small>Fiona Apple's "Pretrial," built from thousands of home videos</small></span>
     </a>
     <a class="tile" href="https://www.defendmississippi.org">
       <img src="/links/img/defendmississippi.jpg" alt="Map of Mississippi centered on Jackson">
-      <span class="tag">Finalist</span>
+      <span class="tag">Gold</span>
       <span class="cap"><strong>Defend Mississippi</strong><small>100+ organizations for fully resourced public defense</small></span>
     </a>
     <a class="tile" href="https://poweroffree.connectfamiliesnow.com">
       <img src="/links/img/poweroffree.jpg" alt="The Power of Free site: two illustrated women on a phone call joined by an orange cord">
-      <span class="tag">Finalist</span>
+      <span class="tag">Gold</span>
       <span class="cap"><strong>Power of Free</strong><small>The fight to make prison and jail calls free</small></span>
     </a>
     <a class="tile" href="https://starvedforcare.com">
       <img src="/links/img/starvedforcare.jpg" alt="Illustrated portraits of people who died in U.S. jails">
-      <span class="tag">Finalist</span>
+      <span class="tag">Gold</span>
       <span class="cap"><strong>Starved for Care</strong><small>People who died of starvation and dehydration in jail</small></span>
     </a>
   </div>
