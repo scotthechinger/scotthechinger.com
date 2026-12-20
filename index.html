@@ -116,6 +116,9 @@ img { max-width: 100%; display: block; }
 .kind { transform: rotate(-2deg); }
 @media (prefers-reduced-motion: reduce) { .btn, .nav > a, .drop > summary { transition: none; } }
 .hero .row p mark { background: var(--neon); color: var(--ink); font-weight: 600; padding: 1px 5px; border-radius: 2px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.hero .btn.third { background: var(--cream); color: var(--ink); transform: rotate(-1deg); box-shadow: 5px 5px 0 var(--neon); }
+.hero .btn.third:hover { transform: rotate(0) translate(3px, 3px); box-shadow: 2px 2px 0 var(--neon); }
+.hero .cta { flex-wrap: nowrap; }
 </style>
 </head>
 <body>
@@ -164,8 +167,9 @@ img { max-width: 100%; display: block; }
       <div class="row">
         <p><img class="me" src="/links/img/scott-headshot.jpg" alt="Scott Hechinger" width="230" height="288"><a href="https://zealo.us">Zealous</a> is my main work, where I'm <mark>founder and executive director</mark>. What I say about public health and safety comes from what I know: nearly a decade as a public defender in Brooklyn, and years of working with hundreds of organizations and thousands of advocates and experts nationwide. My commentary runs in national outlets and online.</p>
         <div class="cta">
-          <a class="btn" href="/bio/">Full bio</a>
-          <a class="btn alt" href="/links/">Links from my posts</a>
+          <a class="btn" href="/bio/">Bio</a>
+          <a class="btn alt" href="/links/">Links</a>
+          <a class="btn third" href="/writing/">Writing</a>
         </div>
       </div>
     </section>
