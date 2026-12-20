@@ -50,7 +50,11 @@ img { max-width: 100%; display: block; }
 .hero p a { color: var(--cream); text-decoration-color: var(--neon); text-decoration-thickness: 2px; text-underline-offset: 3px; }
 .hero h1 { margin: 0; font-family: var(--display); font-weight: 800; font-size: clamp(40px, 8.6vw, 104px); line-height: 1.08; letter-spacing: -0.03em; max-width: 16ch; }
 .hero h1 mark { background: linear-gradient(transparent 8%, var(--neon) 8%, var(--neon) 96%, transparent 96%); color: var(--ink); padding: 0 0.12em; margin-left: -0.12em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
-.hero .row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 28px 48px; margin-top: clamp(28px, 5vw, 56px); }
+.by { display: flex; align-items: center; gap: 14px; margin-top: clamp(26px, 4vw, 44px); }
+.by img { width: 58px; height: 58px; border-radius: 50%; object-fit: cover; object-position: 50% 22%; box-shadow: 0 0 0 2.5px var(--neon); flex: none; }
+.by strong { display: block; font-family: var(--display); font-weight: 800; font-size: 18px; line-height: 1.2; }
+.by span { display: block; font-size: 13.5px; color: #B9B6B0; }
+.hero .row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 28px 48px; margin-top: clamp(20px, 3vw, 32px); }
 .hero p { margin: 0; font-size: clamp(16px, 1.7vw, 19px); max-width: 56ch; color: #D9D4C8; }
 .cta { display: flex; flex-wrap: wrap; gap: 10px; }
 .btn { font-size: 13px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; text-decoration: none; padding: 13px 20px; border-radius: 999px; background: var(--neon); color: var(--ink); white-space: nowrap; }
@@ -140,8 +144,11 @@ img { max-width: 100%; display: block; }
     </header>
 
     <section class="hero">
-      <p class="eyebrow">Civil rights attorney · Former public defender</p>
-      <h1>Founder and Executive Director of Zealous. I talk about <mark>what keeps people safe.</mark></h1>
+      <h1>Public defender for nearly a decade. I talk about <mark>what keeps people safe.</mark></h1>
+      <div class="by">
+        <img src="/links/img/scott-headshot.jpg" alt="Scott Hechinger" width="230" height="288">
+        <div><strong>Scott Hechinger</strong><span>Founder and Executive Director, Zealous · Civil rights attorney</span></div>
+      </div>
       <div class="row">
         <p><a href="https://zealo.us">Zealous</a> is my main work. What I say about public health and safety comes from what I know: nearly a decade as a public defender in Brooklyn, and years of working with hundreds of organizations and thousands of advocates and experts nationwide. My commentary runs in national outlets and online.</p>
         <div class="cta">
