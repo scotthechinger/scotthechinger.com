@@ -132,6 +132,10 @@ img { max-width: 100%; display: block; }
 .cta { gap: 10px; }
 .burger > summary, .burger[open] > summary { transform: none; box-shadow: none; }
 .me { box-shadow: none; outline: 2px solid var(--neon); outline-offset: 0; }
+/* Square corners everywhere; the header square and the photo share one tilt */
+.btn, .burger > summary, .nav > a, .drop > summary, .drop .menu, .drop .menu a, .me, .kind, .block, .block img, .hero .row p mark { border-radius: 0; }
+.name i { transform: rotate(-5deg); }
+.me { transform: rotate(-5deg); }
 </style>
 </head>
 <body>
