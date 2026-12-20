@@ -137,6 +137,12 @@ img { max-width: 100%; display: block; }
 .name i { transform: rotate(-5deg); }
 .me { transform: rotate(-5deg); }
 .drop.burger > summary, .drop.burger > summary:hover, .drop.burger > summary:active, .drop.burger[open] > summary { transform: none; }
+/* Desktop: keep the buttons on the first screen */
+@media (min-width: 821px) {
+  .hero { padding: clamp(28px, 5vh, 56px) 0 clamp(32px, 6vh, 64px); }
+  .hero h1 { font-size: clamp(40px, min(5.2vw, 8.6vh), 76px); max-width: 20ch; line-height: 1.06; }
+  .hero .row { margin-top: clamp(22px, 4vh, 40px) !important; }
+}
 </style>
 </head>
 <body>
