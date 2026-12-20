@@ -45,6 +45,11 @@ a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 .wrap { max-width: 480px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; }
 
 
+.sitenav { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; padding-bottom: 14px; border-bottom: 1.5px solid var(--line); }
+.sitenav a { font-size: 12px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; text-decoration: none; }
+.sitenav a.home { font-family: var(--display); font-weight: 800; font-size: 17px; letter-spacing: -0.01em; text-transform: none; margin-right: auto; }
+.sitenav a:hover { color: var(--label); }
+@media (max-width: 560px) { .sitenav a.home { flex-basis: 100%; } }
 .top { display: flex; align-items: center; gap: 12px; }
 .top img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; border: 2px solid var(--accent); }
 .top a { text-decoration: none; font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
@@ -76,9 +81,13 @@ h2 { margin: 14px 0 0; font-size: 12px; font-weight: 700; letter-spacing: 0.14em
 </head>
 <body>
 <div class="wrap">
-  <div class="top">
-    <a href="/links/">&larr; Scott Hechinger, all links</a>
-  </div>
+  <nav class="sitenav" aria-label="Main">
+    <a class="home" href="/">Scott Hechinger</a>
+    <a href="/links/">Links</a>
+    <a href="/bio/">Bio</a>
+    <a href="/writing/">Op-eds</a>
+    <a href="/appearances/">Podcasts &amp; TV</a>
+  </nav>
   <div class="who">
     <img src="/links/img/scott-headshot.jpg" alt="Headshot of Scott Hechinger" width="230" height="288">
     <div><h1>Scott Hechinger</h1><div class="role">Founder &amp; Executive Director, <a href="https://zealo.us">Zealous</a></div></div>
