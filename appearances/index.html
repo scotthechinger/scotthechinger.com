@@ -21,9 +21,9 @@ img{max-width:100%}
   --bg: #D4D7DD;
   --fg: #1C1C1C;
   --muted: #4E535C;
-  --label: #A8391F;
+  --label: #1C1C1C;
   --pill: #FCF5E8;
-  --accent: #EF785D;
+  --accent: #E4FF3C;
   --accent-fg: #1C1C1C;
   --card: #1C1C1C;
   --card-fg: #FCF5E8;
@@ -34,7 +34,7 @@ img{max-width:100%}
   --body: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
 }
 :root[data-theme="dark"] {
-  --label: #EF785D; --pill: #D1E0D0; --bg: #1C1C1C; --fg: #FCF5E8; --muted: #B9B6B0; --accent: #EF785D; --accent-fg: #1C1C1C;
+  --label: #1C1C1C; --pill: #D1E0D0; --bg: #1C1C1C; --fg: #FCF5E8; --muted: #B9B6B0; --accent: #E4FF3C; --accent-fg: #1C1C1C;
   --card: #FCF5E8; --card-fg: #1C1C1C; --line: #4A4A4A; --tile-a: #2A2A2A; --tile-b: #D1E0D0; color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -48,7 +48,7 @@ a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 .sitenav { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; padding-bottom: 14px; border-bottom: 1.5px solid var(--line); }
 .sitenav a { font-size: 12px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; text-decoration: none; }
 .sitenav a.home { font-family: var(--display); font-weight: 800; font-size: 17px; letter-spacing: -0.01em; text-transform: none; margin-right: auto; }
-.sitenav a:hover { color: var(--label); }
+.sitenav a:hover { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 3px; text-underline-offset: 4px; }
 @media (max-width: 560px) { .sitenav a.home { flex-basis: 100%; } }
 .top { display: flex; align-items: center; gap: 12px; }
 .top img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; border: 2px solid var(--accent); }
@@ -62,7 +62,7 @@ h2 { margin: 14px 0 0; font-size: 12px; font-weight: 700; letter-spacing: 0.14em
 .card .ph { display: flex; align-items: center; justify-content: center; text-align: center; padding: 14px; color: #FCF5E8; font-family: var(--display); font-weight: 800; font-size: 19px; line-height: 1.1; text-wrap: balance; }
 .card .ph.alt { background: var(--accent); color: #1C1C1C; }
 .card:hover img, .card:hover .ph { opacity: 0.92; }
-.card small { font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--label); padding: 0 2px; }
+.card small { font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--label); background: var(--accent); align-self: flex-start; padding: 2px 6px; border-radius: 3px; margin-left: 2px; }
 .card strong { font-family: var(--display); font-size: 14.5px; font-weight: 800; line-height: 1.18; padding: 0 2px; text-wrap: pretty; }
 .foot { text-align: center; color: var(--muted); font-size: 12px; display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
 .foot a { text-decoration: none; font-weight: 600; color: var(--fg); }
