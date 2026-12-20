@@ -18,14 +18,16 @@ img{max-width:100%}
 /* Layout: phone-width column. Profile, one pinned call to action, then a two-up grid of post tiles that each open a link, like the Instagram grid itself. */
 :root {
   /* Zealous palette: ink, cream, grey-blue, coral, sage */
-  --bg: #FCF5E8;
+  --bg: #D1E0D0;
   --fg: #1C1C1C;
-  --muted: #6E6C68;
+  --muted: #4F5A52;
+  --label: #A8391F;
+  --pill: #FCF5E8;
   --accent: #EF785D;
   --accent-fg: #1C1C1C;
   --card: #1C1C1C;
   --card-fg: #FCF5E8;
-  --line: #D4D7DD;
+  --line: #A7BBA6;
   --tile-a: #1C1C1C;
   --tile-b: #D1E0D0;
   --display: 'Bricolage Grotesque', 'Archivo', 'Helvetica Neue', Arial, sans-serif;
@@ -33,12 +35,12 @@ img{max-width:100%}
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #1C1C1C; --fg: #FCF5E8; --muted: #B9B6B0; --accent: #EF785D; --accent-fg: #1C1C1C;
+    --label: #EF785D; --pill: #D1E0D0; --bg: #1C1C1C; --fg: #FCF5E8; --muted: #B9B6B0; --accent: #EF785D; --accent-fg: #1C1C1C;
     --card: #FCF5E8; --card-fg: #1C1C1C; --line: #4A4A4A; --tile-a: #2A2A2A; --tile-b: #D1E0D0; color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #1C1C1C; --fg: #FCF5E8; --muted: #B9B6B0; --accent: #EF785D; --accent-fg: #1C1C1C;
+  --label: #EF785D; --pill: #D1E0D0; --bg: #1C1C1C; --fg: #FCF5E8; --muted: #B9B6B0; --accent: #EF785D; --accent-fg: #1C1C1C;
   --card: #FCF5E8; --card-fg: #1C1C1C; --line: #4A4A4A; --tile-a: #2A2A2A; --tile-b: #D1E0D0; color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -55,13 +57,14 @@ a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 h1 { margin: 0; font-family: var(--display); font-size: 30px; font-weight: 800; line-height: 1.05; letter-spacing: -0.01em; }
 .lede { margin: 0; font-size: 15px; color: var(--fg); }
 h2 { margin: 14px 0 0; font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; padding-top: 18px; border-top: 1.5px solid var(--line); }
-.list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
-.list li { border-bottom: 1px solid var(--line); }
-.list li:last-child { border-bottom: 0; }
-.list a { display: flex; flex-direction: column; gap: 3px; padding: 14px 2px; text-decoration: none; }
-.list small { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
-.list strong { font-family: var(--display); font-size: 17px; font-weight: 800; line-height: 1.2; text-wrap: pretty; }
-.list a:hover strong { text-decoration: underline; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 10px; }
+.card { display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: var(--fg); min-width: 0; }
+.card img, .card .ph { width: 100%; aspect-ratio: 4 / 3; border-radius: 14px; object-fit: cover; display: block; background: #1C1C1C; }
+.card .ph { display: flex; align-items: center; justify-content: center; text-align: center; padding: 14px; color: #FCF5E8; font-family: var(--display); font-weight: 800; font-size: 19px; line-height: 1.1; text-wrap: balance; }
+.card .ph.alt { background: var(--accent); color: #1C1C1C; }
+.card:hover img, .card:hover .ph { opacity: 0.92; }
+.card small { font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--label); padding: 0 2px; }
+.card strong { font-family: var(--display); font-size: 14.5px; font-weight: 800; line-height: 1.18; padding: 0 2px; text-wrap: pretty; }
 .foot { text-align: center; color: var(--muted); font-size: 12px; display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
 .foot a { text-decoration: none; font-weight: 600; color: var(--fg); }
 </style>
@@ -75,27 +78,27 @@ h2 { margin: 14px 0 0; font-size: 12px; font-weight: 700; letter-spacing: 0.14em
   <h1>Podcasts and TV</h1>
   <p class="lede">Conversations and recorded appearances. Newest first. This list is still being filled in.</p>
   <h2>TV and video</h2>
-  <ul class="list">
-    <li><a href="https://www.facebook.com/reel/2222503121995833"><small>NowThis · Nov 2026</small><strong>A response to Malcolm Gladwell on policing</strong></a></li>
-    <li><a href="https://www.pbs.org/video/the-public-defense-xdqzad"><small>The Open Mind, PBS · Jan 2025</small><strong>The Public Defense</strong></a></li>
-    <li><a href="https://www.youtube.com/watch?v=n2KIZXP9z_c"><small>NowThis · Nov 2018</small><strong>It's Time to End Cash Bail</strong></a></li>
-    <li><a href="https://www.youtube.com/watch?v=k5jeoY4QB58"><small>ACLU · Apr 2018</small><strong>The Power of Prosecutors: An Overview</strong></a></li>
-    <li><a href="https://www.newyorker.com/video/watch/scott-hechinger"><small>The New Yorker · Oct 2017</small><strong>We Are Witnesses: Scott Hechinger, Public Defender</strong></a></li>
-    <li><a href="https://www.youtube.com/watch?v=Ry5jTjBhZpA"><small>Vox · Mar 2017</small><strong>How America's justice system is rigged against the poor</strong></a></li>
-  </ul>
+  <div class="grid">
+    <a class="card" href="https://www.facebook.com/reel/2222503121995833"><span class="ph alt">NowThis</span><small>NowThis · Nov 2026</small><strong>A response to Malcolm Gladwell on policing</strong></a>
+    <a class="card" href="https://www.pbs.org/video/the-public-defense-xdqzad"><img src="/links/img/ap-7467b3dd89.jpg" alt="" loading="lazy"><small>The Open Mind, PBS · Jan 2025</small><strong>The Public Defense</strong></a>
+    <a class="card" href="https://www.youtube.com/watch?v=n2KIZXP9z_c"><img src="/links/img/ap-043f13eaaf.jpg" alt="" loading="lazy"><small>NowThis · Nov 2018</small><strong>It's Time to End Cash Bail</strong></a>
+    <a class="card" href="https://www.youtube.com/watch?v=k5jeoY4QB58"><img src="/links/img/ap-cc42241d32.jpg" alt="" loading="lazy"><small>ACLU · Apr 2018</small><strong>The Power of Prosecutors: An Overview</strong></a>
+    <a class="card" href="https://www.newyorker.com/video/watch/scott-hechinger"><span class="ph">The New Yorker</span><small>The New Yorker · Oct 2017</small><strong>We Are Witnesses: Scott Hechinger, Public Defender</strong></a>
+    <a class="card" href="https://www.youtube.com/watch?v=Ry5jTjBhZpA"><img src="/links/img/ap-3f80519a6c.jpg" alt="" loading="lazy"><small>Vox · Mar 2017</small><strong>How America's justice system is rigged against the poor</strong></a>
+  </div>
   <h2>Podcasts and radio</h2>
-  <ul class="list">
-    <li><a href="https://www.redcircle.com/shows/f9a6f48e-384a-44a6-8c5b-ce60be15476d"><small>The Permanent Record, Just City · Sep 2026</small><strong>Scott Hechinger Is Zealous</strong></a></li>
-    <li><a href="https://www.ny1.com/nyc/all-boroughs/you-decide-with-errol-louis/2022/11/23/scott-hechinger-public-safety-policing-and-twitter-post-midterms"><small>You Decide with Errol Louis, NY1 · Nov 2022</small><strong>Public safety, policing and Twitter post midterms</strong></a></li>
-    <li><a href="https://www.iheart.com/podcast/1119-heres-the-thing-with-alec-23562128/episode/scott-hechinger-and-robert-greenwald-battling-the-status-quo-102515068/"><small>Here's The Thing with Alec Baldwin · Sep 2022</small><strong>Scott Hechinger and Robert Greenwald: Battling the Status Quo</strong></a></li>
-    <li><a href="https://publicdefenders.us/blogs/public-defenseless-interviews-zealousq-scott-hechinger/"><small>Public Defenseless · Jun 2022</small><strong>Public Defenseless interviews Zealous founder Scott Hechinger</strong></a></li>
-    <li><a href="https://decarcerationnation.com/122-scott-hechinger-bail-reform-ny/"><small>Decarceration Nation · Feb 2022</small><strong>Episode 122: Bail Reform NY</strong></a></li>
-    <li><a href="https://omny.fm/shows/righteous-convictions-with-jason-flom/attorney-and-activist-scott-hechinger-on-criminal"><small>Righteous Convictions with Jason Flom · May 2021</small><strong>Attorney and activist Scott Hechinger on criminal justice reform</strong></a></li>
-    <li><a href="https://podcasts.apple.com/gb/podcast/34-turning-public-defenders-into-reform-advocates-with/id1507927010?i=1000519065954"><small>Radical Ones · Apr 2021</small><strong>Episode 34: Turning Public Defenders into Reform Advocates</strong></a></li>
-    <li><a href="https://wnyc.org/story/covid-19-and-mass-incarceration/"><small>All Of It with Alison Stewart, WNYC · Oct 2020</small><strong>COVID-19 and Mass Incarceration</strong></a></li>
-    <li><a href="https://thenapd.org/blogs/aider-abettor-podcast-with-scott-hechinger/"><small>Aider &amp; Abettor · Mar 2020</small><strong>Podcast with Scott Hechinger</strong></a></li>
-    <li><a href="https://www.innovatingjustice.org/resources/prosecutor-power-2-a-public-defender-on-the-urgency-of-reform/"><small>New Thinking, Center for Justice Innovation · May 2018</small><strong>Prosecutor Power #2: A Public Defender on the Urgency of Reform</strong></a></li>
-  </ul>
+  <div class="grid">
+    <a class="card" href="https://www.redcircle.com/shows/f9a6f48e-384a-44a6-8c5b-ce60be15476d"><img src="/links/img/ap-c874054282.jpg" alt="" loading="lazy"><small>The Permanent Record, Just City · Sep 2026</small><strong>Scott Hechinger Is Zealous</strong></a>
+    <a class="card" href="https://www.ny1.com/nyc/all-boroughs/you-decide-with-errol-louis/2022/11/23/scott-hechinger-public-safety-policing-and-twitter-post-midterms"><img src="/links/img/ap-92dc60bf14.jpg" alt="" loading="lazy"><small>You Decide with Errol Louis, NY1 · Nov 2022</small><strong>Public safety, policing and Twitter post midterms</strong></a>
+    <a class="card" href="https://www.iheart.com/podcast/1119-heres-the-thing-with-alec-23562128/episode/scott-hechinger-and-robert-greenwald-battling-the-status-quo-102515068/"><img src="/links/img/ap-690ad36ce4.jpg" alt="" loading="lazy"><small>Here's The Thing with Alec Baldwin · Sep 2022</small><strong>Scott Hechinger and Robert Greenwald: Battling the Status Quo</strong></a>
+    <a class="card" href="https://publicdefenders.us/blogs/public-defenseless-interviews-zealousq-scott-hechinger/"><span class="ph alt">Public Defenseless</span><small>Public Defenseless · Jun 2022</small><strong>Public Defenseless interviews Zealous founder Scott Hechinger</strong></a>
+    <a class="card" href="https://decarcerationnation.com/122-scott-hechinger-bail-reform-ny/"><img src="/links/img/ap-10ea1fddcd.jpg" alt="" loading="lazy"><small>Decarceration Nation · Feb 2022</small><strong>Episode 122: Bail Reform NY</strong></a>
+    <a class="card" href="https://omny.fm/shows/righteous-convictions-with-jason-flom/attorney-and-activist-scott-hechinger-on-criminal"><img src="/links/img/ap-10b99fb08c.jpg" alt="" loading="lazy"><small>Righteous Convictions with Jason Flom · May 2021</small><strong>Attorney and activist Scott Hechinger on criminal justice reform</strong></a>
+    <a class="card" href="https://podcasts.apple.com/gb/podcast/34-turning-public-defenders-into-reform-advocates-with/id1507927010?i=1000519065954"><img src="/links/img/ap-adbac97bf2.jpg" alt="" loading="lazy"><small>Radical Ones · Apr 2021</small><strong>Episode 34: Turning Public Defenders into Reform Advocates</strong></a>
+    <a class="card" href="https://wnyc.org/story/covid-19-and-mass-incarceration/"><img src="/links/img/ap-b2af483fd2.jpg" alt="" loading="lazy"><small>All Of It with Alison Stewart, WNYC · Oct 2020</small><strong>COVID-19 and Mass Incarceration</strong></a>
+    <a class="card" href="https://thenapd.org/blogs/aider-abettor-podcast-with-scott-hechinger/"><span class="ph">Aider &amp; Abettor</span><small>Aider &amp; Abettor · Mar 2020</small><strong>Podcast with Scott Hechinger</strong></a>
+    <a class="card" href="https://www.innovatingjustice.org/resources/prosecutor-power-2-a-public-defender-on-the-urgency-of-reform/"><img src="/links/img/ap-0d78ff062f.jpg" alt="" loading="lazy"><small>New Thinking, Center for Justice Innovation · May 2018</small><strong>Prosecutor Power #2: A Public Defender on the Urgency of Reform</strong></a>
+  </div>
   <footer class="foot">
     <span>Scott Hechinger · San Francisco</span>
     <a href="https://zealo.us">zealo.us</a>

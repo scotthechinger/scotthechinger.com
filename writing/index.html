@@ -18,14 +18,16 @@ img{max-width:100%}
 /* Layout: phone-width column. Profile, one pinned call to action, then a two-up grid of post tiles that each open a link, like the Instagram grid itself. */
 :root {
   /* Zealous palette: ink, cream, grey-blue, coral, sage */
-  --bg: #FCF5E8;
+  --bg: #D1E0D0;
   --fg: #1C1C1C;
-  --muted: #6E6C68;
+  --muted: #4F5A52;
+  --label: #A8391F;
+  --pill: #FCF5E8;
   --accent: #EF785D;
   --accent-fg: #1C1C1C;
   --card: #1C1C1C;
   --card-fg: #FCF5E8;
-  --line: #D4D7DD;
+  --line: #A7BBA6;
   --tile-a: #1C1C1C;
   --tile-b: #D1E0D0;
   --display: 'Bricolage Grotesque', 'Archivo', 'Helvetica Neue', Arial, sans-serif;
@@ -33,12 +35,12 @@ img{max-width:100%}
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #1C1C1C; --fg: #FCF5E8; --muted: #B9B6B0; --accent: #EF785D; --accent-fg: #1C1C1C;
+    --label: #EF785D; --pill: #D1E0D0; --bg: #1C1C1C; --fg: #FCF5E8; --muted: #B9B6B0; --accent: #EF785D; --accent-fg: #1C1C1C;
     --card: #FCF5E8; --card-fg: #1C1C1C; --line: #4A4A4A; --tile-a: #2A2A2A; --tile-b: #D1E0D0; color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #1C1C1C; --fg: #FCF5E8; --muted: #B9B6B0; --accent: #EF785D; --accent-fg: #1C1C1C;
+  --label: #EF785D; --pill: #D1E0D0; --bg: #1C1C1C; --fg: #FCF5E8; --muted: #B9B6B0; --accent: #EF785D; --accent-fg: #1C1C1C;
   --card: #FCF5E8; --card-fg: #1C1C1C; --line: #4A4A4A; --tile-a: #2A2A2A; --tile-b: #D1E0D0; color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -55,13 +57,14 @@ a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 h1 { margin: 0; font-family: var(--display); font-size: 30px; font-weight: 800; line-height: 1.05; letter-spacing: -0.01em; }
 .lede { margin: 0; font-size: 15px; color: var(--fg); }
 h2 { margin: 14px 0 0; font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; padding-top: 18px; border-top: 1.5px solid var(--line); }
-.list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
-.list li { border-bottom: 1px solid var(--line); }
-.list li:last-child { border-bottom: 0; }
-.list a { display: flex; flex-direction: column; gap: 3px; padding: 14px 2px; text-decoration: none; }
-.list small { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
-.list strong { font-family: var(--display); font-size: 17px; font-weight: 800; line-height: 1.2; text-wrap: pretty; }
-.list a:hover strong { text-decoration: underline; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 10px; }
+.card { display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: var(--fg); min-width: 0; }
+.card img, .card .ph { width: 100%; aspect-ratio: 4 / 3; border-radius: 14px; object-fit: cover; display: block; background: #1C1C1C; }
+.card .ph { display: flex; align-items: center; justify-content: center; text-align: center; padding: 14px; color: #FCF5E8; font-family: var(--display); font-weight: 800; font-size: 19px; line-height: 1.1; text-wrap: balance; }
+.card .ph.alt { background: var(--accent); color: #1C1C1C; }
+.card:hover img, .card:hover .ph { opacity: 0.92; }
+.card small { font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--label); padding: 0 2px; }
+.card strong { font-family: var(--display); font-size: 14.5px; font-weight: 800; line-height: 1.18; padding: 0 2px; text-wrap: pretty; }
 .foot { text-align: center; color: var(--muted); font-size: 12px; display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
 .foot a { text-decoration: none; font-weight: 600; color: var(--fg); }
 </style>
@@ -74,31 +77,31 @@ h2 { margin: 14px 0 0; font-size: 12px; font-weight: 700; letter-spacing: 0.14em
   </div>
   <h1>Op-eds and essays</h1>
   <p class="lede">Pieces I have written on policing, prosecution, punishment and how the press covers all three. Newest first. This list is still being filled in.</p>
-  <ul class="list">
-    <li><a href="https://www.thenation.com/article/society/democrats-ice-beyond-reform/"><small>The Nation · Apr 2026</small><strong>Why Do the Democrats Keep Expanding the Institutions They Claim to Oppose?</strong></a></li>
-    <li><a href="https://www.ms.now/opinion/cell-phone-filming-ice-doj-renee-good-shooting"><small>MS Now · Jan 2026</small><strong>Filming ICE is one of the most American things you can do right now, no matter what DOJ says</strong></a></li>
-    <li><a href="https://zeteo.com/p/ice-migrants-violent-arrests-brutality"><small>Zeteo · Dec 2025</small><strong>The Lies Americans Tell Themselves to Justify State Violence Against Migrants</strong></a></li>
-    <li><a href="https://www.thenation.com/article/society/teen-vogue-progressive-voices/"><small>The Nation · Nov 2025</small><strong>The Shuttering of 'Teen Vogue' and the Silencing of Progressive Voices</strong></a></li>
-    <li><a href="https://zeteo.com/p/andrew-cuomo-should-not-be-nyc-mayor"><small>Zeteo · Mar 2025</small><strong>Andrew Cuomo's Cruelty Should Not Be Rewarded With New York City's Mayoralty</strong></a></li>
-    <li><a href="https://www.teenvogue.com/story/donald-trump-criminal-justice-agenda-public-safety"><small>Teen Vogue · Feb 2025 · with Andrew Kornfeld</small><strong>Donald Trump's Criminal Justice Agenda Is a Front That Has Nothing to Do With Public Safety</strong></a></li>
-    <li><a href="https://www.teenvogue.com/story/robert-roberson-execution-innocent"><small>Teen Vogue · Oct 2024</small><strong>Robert Roberson Will Be Executed Because It's Legal to Execute Innocent People in the US</strong></a></li>
-    <li><a href="https://www.cityandstateny.com/opinion/2023/05/opinion-felony-arrest-data-shouldnt-determine-criminal-justice-policy/386862/"><small>City &amp; State New York · May 2023</small><strong>'Felony arrest' data shouldn't determine criminal justice policy</strong></a></li>
-    <li><a href="https://www.nydailynews.com/opinion/ny-oped-hochul-bail-reform-changes-20230408-h3ixcatadba2bh2eqnyqzxjkle-story.html"><small>New York Daily News · Apr 2023</small><strong>Hochul is wrong on bail changes: Public safety reforms have worked and should not be reversed</strong></a></li>
-    <li><a href="https://www.nbcnews.com/think/opinion/democrats-elections-gop-falsehoods-bail-reform-rcna58993"><small>NBC News THINK · Dec 2022 · with Dyjuan Tatro</small><strong>Bail reform is working. Why are Democrats running away from it?</strong></a></li>
-    <li><a href="https://www.nydailynews.com/opinion/ny-oped-zeldin-adams-bail-20220803-mxy2odnowjet7kbev6oesjkmki-story.html"><small>New York Daily News · Aug 2022</small><strong>Don't take Zeldin and Adams' bail-blame bait</strong></a></li>
-    <li><a href="https://www.nydailynews.com/opinion/ny-oped-nyc-follow-facts-not-fear-20220306-e56f7dyxx5frzia5tdsrugaoiu-story.html"><small>New York Daily News · Mar 2022</small><strong>We must follow facts, not fear: Bail reform not the reason for rise in some crimes in NYC</strong></a></li>
-    <li><a href="https://www.thenation.com/article/society/nyc-police-gun-violence/"><small>The Nation · Feb 2022</small><strong>The Police State Is Failing Officers Too</strong></a></li>
-    <li><a href="https://www.thenation.com/article/society/crime-reporting-failure/"><small>The Nation · Oct 2021</small><strong>A Massive Fail on Crime Reporting by 'The New York Times,' NPR</strong></a></li>
-    <li><a href="https://www.nbcnews.com/think/opinion/video-police-abuses-nypd-trampling-constitution-reveal-inefficacy-reform-ncna1235333"><small>NBC News THINK · Jul 2020 · with Jenn Rolnick Borchetta, Maryanne Kaishian and Jennvine Wong</small><strong>Some police departments cannot be reformed. And we have the videos to prove it</strong></a></li>
-    <li><a href="https://www.newsweek.com/were-not-angry-paul-manafort-was-released-were-angry-millions-others-werent-opinion-1504766"><small>Newsweek · May 2020 · with Maya Ragsdale</small><strong>We're Not Angry Paul Manafort Was Released. We're Angry Others Weren't</strong></a></li>
-    <li><a href="https://www.nytimes.com/2019/09/25/opinion/mandatory-minimum-sentencing.html"><small>The New York Times · Sep 2019</small><strong>How Mandatory Minimums Enable Police Misconduct</strong></a></li>
-    <li><a href="https://www.nbcnews.com/think/opinion/trump-s-attorney-general-pick-william-barr-has-said-lot-ncna967111"><small>NBC News THINK · Feb 2019 · with Tracie M. Gardner</small><strong>William Barr would be a terrible AG. And Mueller's got nothing to do with it</strong></a></li>
-  </ul>
+  <div class="grid">
+    <a class="card" href="https://www.thenation.com/article/society/democrats-ice-beyond-reform/"><img src="/links/img/op-c03a0ac7ad.jpg" alt="" loading="lazy"><small>The Nation · Apr 2026</small><strong>Why Do the Democrats Keep Expanding the Institutions They Claim to Oppose?</strong></a>
+    <a class="card" href="https://www.ms.now/opinion/cell-phone-filming-ice-doj-renee-good-shooting"><img src="/links/img/op-8760f08659.jpg" alt="" loading="lazy"><small>MS Now · Jan 2026</small><strong>Filming ICE is one of the most American things you can do right now, no matter what DOJ says</strong></a>
+    <a class="card" href="https://zeteo.com/p/ice-migrants-violent-arrests-brutality"><img src="/links/img/op-db1f7ff5f9.jpg" alt="" loading="lazy"><small>Zeteo · Dec 2025</small><strong>The Lies Americans Tell Themselves to Justify State Violence Against Migrants</strong></a>
+    <a class="card" href="https://www.thenation.com/article/society/teen-vogue-progressive-voices/"><img src="/links/img/op-54def52171.jpg" alt="" loading="lazy"><small>The Nation · Nov 2025</small><strong>The Shuttering of 'Teen Vogue' and the Silencing of Progressive Voices</strong></a>
+    <a class="card" href="https://zeteo.com/p/andrew-cuomo-should-not-be-nyc-mayor"><img src="/links/img/op-0b17d94811.jpg" alt="" loading="lazy"><small>Zeteo · Mar 2025</small><strong>Andrew Cuomo's Cruelty Should Not Be Rewarded With New York City's Mayoralty</strong></a>
+    <a class="card" href="https://www.teenvogue.com/story/donald-trump-criminal-justice-agenda-public-safety"><img src="/links/img/op-ca433374c7.jpg" alt="" loading="lazy"><small>Teen Vogue · Feb 2025 · with Andrew Kornfeld</small><strong>Donald Trump's Criminal Justice Agenda Is a Front That Has Nothing to Do With Public Safety</strong></a>
+    <a class="card" href="https://www.teenvogue.com/story/robert-roberson-execution-innocent"><img src="/links/img/op-285a57fc03.jpg" alt="" loading="lazy"><small>Teen Vogue · Oct 2024</small><strong>Robert Roberson Will Be Executed Because It's Legal to Execute Innocent People in the US</strong></a>
+    <a class="card" href="https://www.cityandstateny.com/opinion/2023/05/opinion-felony-arrest-data-shouldnt-determine-criminal-justice-policy/386862/"><img src="/links/img/op-2df3a9c533.jpg" alt="" loading="lazy"><small>City &amp; State New York · May 2023</small><strong>'Felony arrest' data shouldn't determine criminal justice policy</strong></a>
+    <a class="card" href="https://www.nydailynews.com/opinion/ny-oped-hochul-bail-reform-changes-20230408-h3ixcatadba2bh2eqnyqzxjkle-story.html"><img src="/links/img/op-8bd67b4c4b.jpg" alt="" loading="lazy"><small>New York Daily News · Apr 2023</small><strong>Hochul is wrong on bail changes: Public safety reforms have worked and should not be reversed</strong></a>
+    <a class="card" href="https://www.nbcnews.com/think/opinion/democrats-elections-gop-falsehoods-bail-reform-rcna58993"><img src="/links/img/op-1548772eb5.jpg" alt="" loading="lazy"><small>NBC News THINK · Dec 2022 · with Dyjuan Tatro</small><strong>Bail reform is working. Why are Democrats running away from it?</strong></a>
+    <a class="card" href="https://www.nydailynews.com/opinion/ny-oped-zeldin-adams-bail-20220803-mxy2odnowjet7kbev6oesjkmki-story.html"><img src="/links/img/op-a6f11be213.jpg" alt="" loading="lazy"><small>New York Daily News · Aug 2022</small><strong>Don't take Zeldin and Adams' bail-blame bait</strong></a>
+    <a class="card" href="https://www.nydailynews.com/opinion/ny-oped-nyc-follow-facts-not-fear-20220306-e56f7dyxx5frzia5tdsrugaoiu-story.html"><img src="/links/img/op-52594d03db.jpg" alt="" loading="lazy"><small>New York Daily News · Mar 2022</small><strong>We must follow facts, not fear: Bail reform not the reason for rise in some crimes in NYC</strong></a>
+    <a class="card" href="https://www.thenation.com/article/society/nyc-police-gun-violence/"><img src="/links/img/op-01e4b2837d.jpg" alt="" loading="lazy"><small>The Nation · Feb 2022</small><strong>The Police State Is Failing Officers Too</strong></a>
+    <a class="card" href="https://www.thenation.com/article/society/crime-reporting-failure/"><img src="/links/img/op-d22d6dc5b9.jpg" alt="" loading="lazy"><small>The Nation · Oct 2021</small><strong>A Massive Fail on Crime Reporting by 'The New York Times,' NPR</strong></a>
+    <a class="card" href="https://www.nbcnews.com/think/opinion/video-police-abuses-nypd-trampling-constitution-reveal-inefficacy-reform-ncna1235333"><img src="/links/img/op-ab8058bc5f.jpg" alt="" loading="lazy"><small>NBC News THINK · Jul 2020 · with Jenn Rolnick Borchetta, Maryanne Kaishian and Jennvine Wong</small><strong>Some police departments cannot be reformed. And we have the videos to prove it</strong></a>
+    <a class="card" href="https://www.newsweek.com/were-not-angry-paul-manafort-was-released-were-angry-millions-others-werent-opinion-1504766"><span class="ph alt">Newsweek</span><small>Newsweek · May 2020 · with Maya Ragsdale</small><strong>We're Not Angry Paul Manafort Was Released. We're Angry Others Weren't</strong></a>
+    <a class="card" href="https://www.nytimes.com/2019/09/25/opinion/mandatory-minimum-sentencing.html"><span class="ph">The New York Times</span><small>The New York Times · Sep 2019</small><strong>How Mandatory Minimums Enable Police Misconduct</strong></a>
+    <a class="card" href="https://www.nbcnews.com/think/opinion/trump-s-attorney-general-pick-william-barr-has-said-lot-ncna967111"><img src="/links/img/op-98df3d222e.jpg" alt="" loading="lazy"><small>NBC News THINK · Feb 2019 · with Tracie M. Gardner</small><strong>William Barr would be a terrible AG. And Mueller's got nothing to do with it</strong></a>
+  </div>
   <h2>Law review</h2>
-  <ul class="list">
-    <li><a href="https://www.law.georgetown.edu/georgetown-law-journal/100-online/another-bite-at-the-graham-cracker-the-supreme-courts-surprise-revisiting-of-juvenile-life-without-parole-in-miller-v-alabama-and-jackson-v-hobbs/"><small>Georgetown Law Journal Online, Vol. 100 · 2012</small><strong>Another Bite at the Graham Cracker: The Supreme Court's Surprise Revisiting of Juvenile Life Without Parole in Miller v. Alabama and Jackson v. Hobbs</strong></a></li>
-    <li><a href="https://socialchangenyu.com/review/juvenile-life-without-parole-an-antidote-to-congresss-one-way-criminal-law-ratchet/"><small>N.Y.U. Review of Law &amp; Social Change, Vol. 35</small><strong>Juvenile Life without Parole: An Antidote to Congress's One-Way Criminal Law Ratchet</strong></a></li>
-  </ul>
+  <div class="grid">
+    <a class="card" href="https://www.law.georgetown.edu/georgetown-law-journal/100-online/another-bite-at-the-graham-cracker-the-supreme-courts-surprise-revisiting-of-juvenile-life-without-parole-in-miller-v-alabama-and-jackson-v-hobbs/"><span class="ph alt">Georgetown Law Journal Online, Vol. 100</span><small>Georgetown Law Journal Online, Vol. 100 · 2012</small><strong>Another Bite at the Graham Cracker: The Supreme Court's Surprise Revisiting of Juvenile Life Without Parole in Miller v. Alabama and Jackson v. Hobbs</strong></a>
+    <a class="card" href="https://socialchangenyu.com/review/juvenile-life-without-parole-an-antidote-to-congresss-one-way-criminal-law-ratchet/"><span class="ph">N.Y.U. Review of Law &amp; Social Change, Vol. 35</span><small>N.Y.U. Review of Law &amp; Social Change, Vol. 35</small><strong>Juvenile Life without Parole: An Antidote to Congress's One-Way Criminal Law Ratchet</strong></a>
+  </div>
 
   <footer class="foot">
     <span>Scott Hechinger · San Francisco</span>

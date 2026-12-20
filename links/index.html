@@ -18,14 +18,16 @@ img{max-width:100%}
 /* Layout: phone-width column. Profile, one pinned call to action, then a two-up grid of post tiles that each open a link, like the Instagram grid itself. */
 :root {
   /* Zealous palette: ink, cream, grey-blue, coral, sage */
-  --bg: #FCF5E8;
+  --bg: #D1E0D0;
   --fg: #1C1C1C;
-  --muted: #6E6C68;
+  --muted: #4F5A52;
+  --label: #A8391F;
+  --pill: #FCF5E8;
   --accent: #EF785D;
   --accent-fg: #1C1C1C;
   --card: #1C1C1C;
   --card-fg: #FCF5E8;
-  --line: #D4D7DD;
+  --line: #A7BBA6;
   --tile-a: #1C1C1C;
   --tile-b: #D1E0D0;
   --display: 'Bricolage Grotesque', 'Archivo', 'Helvetica Neue', Arial, sans-serif;
@@ -33,12 +35,12 @@ img{max-width:100%}
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #1C1C1C; --fg: #FCF5E8; --muted: #B9B6B0; --accent: #EF785D; --accent-fg: #1C1C1C;
+    --label: #EF785D; --pill: #D1E0D0; --bg: #1C1C1C; --fg: #FCF5E8; --muted: #B9B6B0; --accent: #EF785D; --accent-fg: #1C1C1C;
     --card: #FCF5E8; --card-fg: #1C1C1C; --line: #4A4A4A; --tile-a: #2A2A2A; --tile-b: #D1E0D0; color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #1C1C1C; --fg: #FCF5E8; --muted: #B9B6B0; --accent: #EF785D; --accent-fg: #1C1C1C;
+  --label: #EF785D; --pill: #D1E0D0; --bg: #1C1C1C; --fg: #FCF5E8; --muted: #B9B6B0; --accent: #EF785D; --accent-fg: #1C1C1C;
   --card: #FCF5E8; --card-fg: #1C1C1C; --line: #4A4A4A; --tile-a: #2A2A2A; --tile-b: #D1E0D0; color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -54,9 +56,17 @@ a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 .head .handle { font-size: 13px; color: var(--muted); font-weight: 500; }
 .head p { margin: 0; font-size: 14px; max-width: 36ch; text-wrap: balance; color: var(--fg); }
 .handles { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 2px; }
-.handles a { font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; text-decoration: none; padding: 7px 13px; background: var(--tile-b); color: #1C1C1C; border-radius: 999px; }
+.handles a { font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; text-decoration: none; padding: 7px 13px; background: var(--pill); color: #1C1C1C; border-radius: 999px; }
 .handles a:hover { background: var(--accent); }
 
+.handles { align-items: flex-start; }
+.social { position: relative; }
+.social summary { list-style: none; cursor: pointer; font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; padding: 7px 13px; background: var(--fg); color: var(--bg); border-radius: 999px; user-select: none; }
+.social summary::-webkit-details-marker { display: none; }
+.social summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.social .menu { position: absolute; z-index: 5; top: calc(100% + 6px); left: 50%; transform: translateX(-50%); min-width: 170px; display: flex; flex-direction: column; background: var(--pill); border-radius: 14px; padding: 6px; box-shadow: 0 8px 24px rgba(0,0,0,0.18); text-align: left; }
+.social .menu a { background: none; border-radius: 9px; padding: 10px 12px; font-size: 13px; text-transform: none; letter-spacing: 0; color: #1C1C1C; }
+.social .menu a:hover { background: var(--accent); }
 .vote { background: var(--card); color: var(--card-fg); border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 12px; }
 .vote .eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
 .vote h2 { margin: 0; font-family: var(--display); font-size: 22px; font-weight: 800; line-height: 1.15; text-wrap: balance; }
@@ -94,7 +104,7 @@ a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 .tile.post:hover img { transform: none; opacity: 0.92; }
 .tile.post .cap { position: static; padding: 0 2px; background: none; }
 .tile.post .cap strong { font-size: 14px; }
-.tile.post .cap small { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); opacity: 1; }
+.tile.post .cap small { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--label); opacity: 1; }
 
 .foot { text-align: center; color: var(--muted); font-size: 12px; display: flex; flex-direction: column; gap: 6px; }
 .foot a { text-decoration: none; font-weight: 600; color: var(--fg); }
@@ -114,8 +124,17 @@ a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
       <a href="/writing/">Op-eds</a>
       <a href="/appearances/">Podcasts &amp; TV</a>
       <a href="https://zealo.us">Zealous</a>
-      <a href="https://x.com/ScottHech">X</a>
-      <a href="https://www.linkedin.com/in/scotthechinger/">LinkedIn</a>
+      <details class="social">
+        <summary>Follow <span aria-hidden="true">&#9662;</span></summary>
+        <div class="menu">
+          <a href="https://www.instagram.com/scotthechinger/">Instagram</a>
+          <a href="https://x.com/ScottHech">X</a>
+          <a href="https://www.threads.net/@scotthechinger">Threads</a>
+          <a href="https://bsky.app/profile/scotthech.bsky.social">Bluesky</a>
+          <a href="https://www.tiktok.com/@disciplineddissident">TikTok</a>
+          <a href="https://www.linkedin.com/in/scotthechinger/">LinkedIn</a>
+        </div>
+      </details>
       <a href="https://secure.actblue.com/donate/zealous-1">Donate</a>
     </nav>
   </header>
