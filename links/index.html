@@ -128,7 +128,8 @@ a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 .sh-nav > a, .sh-drop > summary { border-radius: 4px; transition: transform 120ms ease; }
 .sh-nav > a:hover, .sh-drop > summary:hover, .sh-drop[open] > summary { transform: rotate(-3deg); }
 .sh-burger > summary { transform: rotate(3deg); box-shadow: 4px 4px 0 #FCF5E8; }
-.sh-burger > summary:hover, .sh-burger[open] > summary { transform: rotate(0); }
+.sh-burger[open] > summary { transform: rotate(0); }
+@media (hover: hover) { .sh-burger > summary:hover { transform: rotate(0); } }
 .handles { gap: 14px 14px; }
 .handles > a { border-radius: 4px; box-shadow: 4px 4px 0 #1C1C1C; transform: rotate(-2deg); transition: transform 120ms ease, box-shadow 120ms ease; }
 .handles > a:nth-of-type(even) { transform: rotate(1.5deg); }
@@ -494,5 +495,14 @@ a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
   </footer>
 </div>
 
+<script>
+// Close any open menu when you tap outside it or press Escape, so the button tilts back.
+document.addEventListener('click', function (e) {
+  document.querySelectorAll('details[open]').forEach(function (d) { if (!d.contains(e.target)) d.removeAttribute('open'); });
+});
+document.addEventListener('keydown', function (e) {
+  if (e.key === 'Escape') document.querySelectorAll('details[open]').forEach(function (d) { d.removeAttribute('open'); });
+});
+</script>
 </body>
 </html>

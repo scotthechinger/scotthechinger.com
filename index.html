@@ -111,7 +111,8 @@ img { max-width: 100%; display: block; }
 .nav > a, .drop > summary { border-radius: 4px; transition: transform 120ms ease; }
 .nav > a:hover, .drop > summary:hover, .drop[open] > summary { transform: rotate(-3deg); }
 .burger > summary { transform: rotate(3deg); box-shadow: 4px 4px 0 var(--cream); }
-.burger > summary:hover, .burger[open] > summary { transform: rotate(0); }
+.burger[open] > summary { transform: rotate(0); }
+@media (hover: hover) { .burger > summary:hover { transform: rotate(0); } }
 .kind { transform: rotate(-2deg); }
 @media (prefers-reduced-motion: reduce) { .btn, .nav > a, .drop > summary { transition: none; } }
 </style>
@@ -220,5 +221,14 @@ img { max-width: 100%; display: block; }
     <span><a href="https://zealo.us">zealo.us</a><a href="https://secure.actblue.com/donate/zealous-1">Donate</a></span>
   </div>
 </footer>
+<script>
+// Close any open menu when you tap outside it or press Escape, so the button tilts back.
+document.addEventListener('click', function (e) {
+  document.querySelectorAll('details[open]').forEach(function (d) { if (!d.contains(e.target)) d.removeAttribute('open'); });
+});
+document.addEventListener('keydown', function (e) {
+  if (e.key === 'Escape') document.querySelectorAll('details[open]').forEach(function (d) { d.removeAttribute('open'); });
+});
+</script>
 </body>
 </html>
