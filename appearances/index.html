@@ -86,6 +86,18 @@ h2 { margin: 14px 0 0; font-size: 12px; font-weight: 700; letter-spacing: 0.14em
 .sh-burger { display: none; }
 .sh-burger > summary { background: #E4FF3C; color: #1C1C1C; }
 @media (max-width: 820px) { .sh-nav { display: none; } .sh-burger { display: block; } }
+
+/* Funked-up buttons: squared, tilted, hard offset edge */
+.sh-nav > a, .sh-drop > summary { border-radius: 4px; transition: transform 120ms ease; }
+.sh-nav > a:hover, .sh-drop > summary:hover, .sh-drop[open] > summary { transform: rotate(-3deg); }
+.sh-burger > summary { transform: rotate(3deg); box-shadow: 4px 4px 0 #FCF5E8; }
+.sh-burger > summary:hover, .sh-burger[open] > summary { transform: rotate(0); }
+.handles { gap: 14px 14px; }
+.handles > a { border-radius: 4px; box-shadow: 4px 4px 0 #1C1C1C; transform: rotate(-2deg); transition: transform 120ms ease, box-shadow 120ms ease; }
+.handles > a:nth-of-type(even) { transform: rotate(1.5deg); }
+.handles > a:hover { transform: rotate(0) translate(2px, 2px); box-shadow: 2px 2px 0 #1C1C1C; }
+.social summary { border-radius: 4px; transform: rotate(2deg); box-shadow: 4px 4px 0 var(--accent); }
+.social[open] summary { transform: rotate(0); }
 </style>
 </head>
 <body>

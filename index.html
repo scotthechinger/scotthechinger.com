@@ -98,6 +98,22 @@ img { max-width: 100%; display: block; }
   .feat { grid-template-columns: 1fr; }
   .block img { aspect-ratio: 4 / 3; }
 }
+
+/* Funked-up buttons: squared, tilted, hard offset edge */
+.me { transform: rotate(-5deg); margin: 8px 24px 12px 6px; }
+.btn { border-radius: 4px; transform: rotate(-2deg); box-shadow: 5px 5px 0 var(--cream); transition: transform 120ms ease, box-shadow 120ms ease; }
+.btn.alt { transform: rotate(1.5deg); background: var(--ink); box-shadow: inset 0 0 0 1.5px var(--cream), 5px 5px 0 var(--neon); }
+.btn:hover { transform: rotate(0) translate(3px, 3px); box-shadow: 2px 2px 0 var(--neon); }
+.cta { gap: 18px; }
+.seen .btn { box-shadow: 5px 5px 0 var(--neon); }
+.seen .btn.alt { background: var(--cream); box-shadow: inset 0 0 0 1.5px var(--ink), 5px 5px 0 var(--ink); }
+.seen .btn:hover { box-shadow: 2px 2px 0 var(--ink); }
+.nav > a, .drop > summary { border-radius: 4px; transition: transform 120ms ease; }
+.nav > a:hover, .drop > summary:hover, .drop[open] > summary { transform: rotate(-3deg); }
+.burger > summary { transform: rotate(3deg); box-shadow: 4px 4px 0 var(--cream); }
+.burger > summary:hover, .burger[open] > summary { transform: rotate(0); }
+.kind { transform: rotate(-2deg); }
+@media (prefers-reduced-motion: reduce) { .btn, .nav > a, .drop > summary { transition: none; } }
 </style>
 </head>
 <body>
