@@ -31,7 +31,7 @@ img { max-width: 100%; display: block; }
 .top { background: var(--ink); color: var(--cream); }
 .bar { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 18px 0; }
 .name { display: inline-flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 800; font-size: 19px; letter-spacing: -0.01em; text-decoration: none; }
-.name i { width: 12px; height: 12px; border-radius: 50%; background: var(--neon); display: inline-block; }
+.name i { width: 13px; height: 13px; background: var(--neon); display: inline-block; transform: rotate(12deg); }
 .nav { display: flex; align-items: center; gap: 4px; }
 .nav > a, .drop > summary { font-size: 12.5px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; cursor: pointer; padding: 9px 13px; border-radius: 999px; list-style: none; user-select: none; }
 .drop > summary::-webkit-details-marker { display: none; }
@@ -50,12 +50,10 @@ img { max-width: 100%; display: block; }
 .hero p a { color: var(--cream); text-decoration-color: var(--neon); text-decoration-thickness: 2px; text-underline-offset: 3px; }
 .hero h1 { margin: 0; font-family: var(--display); font-weight: 800; font-size: clamp(40px, 8.6vw, 104px); line-height: 1.08; letter-spacing: -0.03em; max-width: 16ch; }
 .hero h1 mark { background: linear-gradient(transparent 8%, var(--neon) 8%, var(--neon) 96%, transparent 96%); color: var(--ink); padding: 0 0.12em; margin-left: -0.12em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
-.by { display: flex; align-items: center; gap: 14px; margin-top: clamp(26px, 4vw, 44px); }
-.by img { width: 58px; height: 58px; border-radius: 50%; object-fit: cover; object-position: 50% 22%; box-shadow: 0 0 0 2.5px var(--neon); flex: none; }
-.by strong { display: block; font-family: var(--display); font-weight: 800; font-size: 18px; line-height: 1.2; }
-.by span { display: block; font-size: 13.5px; color: #B9B6B0; }
+.title { margin: clamp(24px, 4vw, 40px) 0 0; font-size: 12.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--neon); }
+.me { float: left; width: 112px; height: 112px; object-fit: cover; object-position: 50% 18%; border-radius: 6px; margin: 5px 18px 8px 0; box-shadow: 6px 6px 0 var(--neon); }
 .hero .row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 28px 48px; margin-top: clamp(20px, 3vw, 32px); }
-.hero p { margin: 0; font-size: clamp(16px, 1.7vw, 19px); max-width: 56ch; color: #D9D4C8; }
+.hero .row p { margin: 0; font-size: clamp(16px, 1.7vw, 19px); max-width: 56ch; color: #D9D4C8; }
 .cta { display: flex; flex-wrap: wrap; gap: 10px; }
 .btn { font-size: 13px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; text-decoration: none; padding: 13px 20px; border-radius: 999px; background: var(--neon); color: var(--ink); white-space: nowrap; }
 .btn.alt { background: transparent; color: var(--cream); box-shadow: inset 0 0 0 1.5px #5A5A5A; }
@@ -145,12 +143,9 @@ img { max-width: 100%; display: block; }
 
     <section class="hero">
       <h1>Public defender for nearly a decade. I talk about <mark>what keeps people safe.</mark></h1>
-      <div class="by">
-        <img src="/links/img/scott-headshot.jpg" alt="Scott Hechinger" width="230" height="288">
-        <div><strong>Scott Hechinger</strong><span>Founder and Executive Director, Zealous · Civil rights attorney</span></div>
-      </div>
+      <p class="title">Scott Hechinger · Founder and Executive Director, Zealous · Civil rights attorney</p>
       <div class="row">
-        <p><a href="https://zealo.us">Zealous</a> is my main work. What I say about public health and safety comes from what I know: nearly a decade as a public defender in Brooklyn, and years of working with hundreds of organizations and thousands of advocates and experts nationwide. My commentary runs in national outlets and online.</p>
+        <p><img class="me" src="/links/img/scott-headshot.jpg" alt="Scott Hechinger" width="230" height="288"><a href="https://zealo.us">Zealous</a> is my main work. What I say about public health and safety comes from what I know: nearly a decade as a public defender in Brooklyn, and years of working with hundreds of organizations and thousands of advocates and experts nationwide. My commentary runs in national outlets and online.</p>
         <div class="cta">
           <a class="btn" href="/bio/">Full bio</a>
           <a class="btn alt" href="/links/">Links from my posts</a>
